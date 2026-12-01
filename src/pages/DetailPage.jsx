@@ -2,13 +2,13 @@ import React, { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
 import { menus } from '../data/menus'
 
-const DetailPage = ({onAdd}) => {
+const DetailPage = ({ onAdd }) => {
   const { id } = useParams()
-  const [count, setCount]=useState(1)
-  const navigate=useNavigate()
+  const [count, setCount] = useState(1)
+  const navigate = useNavigate()
   const menu = menus.find((m) => m.id == Number(id))
-  if(!menu){
-    return(
+  if (!menu) {
+    return (
       <div className='empty'>
         <p>없는 메뉴예요</p>
         <Link to='/' className='btn'>홈으로 가기</Link>
@@ -16,9 +16,24 @@ const DetailPage = ({onAdd}) => {
     )
   }
 
-  const handleAdd=()=>{
-    onAdd(menu,count)
+  const handleAdd = () => {
+    onAdd(menu, count)
     navigate('/')
+  }
+
+  const onChangeHot = (h) => {
+    if (h === "아가맛") {
+      return "👶"
+    }
+    if (h === "1단계") {
+      return "🌶️"
+    }
+    if (h === "2단계") {
+      return "🌶️🌶️"
+    }
+    if (h == "3단계") {
+      return "🌶️🌶️🌶️"
+    }
   }
 
   return (
@@ -31,20 +46,22 @@ const DetailPage = ({onAdd}) => {
           {menu.emoji}
         </p>
         <div className="info">
-          <h2 className="name">{menu.name}</h2>
+          <h2 className="name">{menu.name}
+            <span className="hot">{onChangeHot(menu.hot)}</span>
+          </h2>
           <p className="price">{menu.price.toLocaleString()}원</p>
           <p className="text">{menu.desc}</p>
         </div>
         <div className="qty-row">
           <span>수량</span>
           <div className="qty">
-            <button onClick={()=>setCount(count-1)} disabled={count===1}>-</button>
+            <button onClick={() => setCount(count - 1)} disabled={count === 1}>-</button>
             <span>{count}</span>
-            <button onClick={()=>setCount(count+1)}>+</button>
+            <button onClick={() => setCount(count + 1)}>+</button>
           </div>
         </div>
         <button className="btn full" onClick={handleAdd}>
-          {(menu.price*count).toLocaleString()}원 담기
+          {(menu.price * count).toLocaleString()}원 담기
         </button>
       </section>
     </>

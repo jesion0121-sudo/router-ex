@@ -148,6 +148,7 @@
 }
 
 .menu-card {
+    position: relative;
     padding: 10px;
     background-color: var(--color-white);
     border: 1px solid var(--color-line);
@@ -158,6 +159,7 @@
         border-color: var(--color-primary);
         transform: translateY(-3px);
     }
+
 }
 
 .image {
@@ -178,6 +180,15 @@
     color: var(--color-primary);
     font-size: 14px;
     font-weight: 700;
+}
+
+.recommend {
+    position: absolute;
+    background-color: rgb(160, 32, 60);
+    color: white;
+    padding: 2px 5px;
+    border-radius: 5px;
+    font-size: 10px;
 }
 
 // ----- DetailPage (STEP 3) -----
@@ -220,8 +231,16 @@
     }
 
     .name {
+        display: flex;
+        flex-direction: column-reverse;
         margin: 0 0 6px;
         font-size: 26px;
+        gap: 0px;
+
+        .hot {
+            align-content: end;
+            font-size: 18px;
+        }
     }
 
     .price {
@@ -304,6 +323,7 @@
     .info {
         flex: 1;
     }
+
 
     .name {
         margin: 0 0 2px;
