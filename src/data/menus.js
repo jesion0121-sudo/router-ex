@@ -12,7 +12,8 @@ export const menus = [
         emoji: "🌮",
         color: "#FAD7A0",
         desc: "오랜 시간 부드럽게 조리한 멕시칸 스타일 풀드포크 타코",
-        hot: "아가맛"
+        hot: "아가맛",
+        recommend:"best",
     },
     {
         id: 2,
@@ -32,7 +33,8 @@ export const menus = [
         emoji: "🍍",
         color: "#F9E79F",
         desc: "특제 고추 양념 돼지고기와 구운 파인애플이 어우러진 타코",
-        hot: "2단계"
+        hot: "2단계",
+        recommend:"추천"
     },
     {
         id: 4,
@@ -64,7 +66,8 @@ export const menus = [
         emoji: "🌯",
         color: "#FCF3CF",
         desc: "그릴드 치킨, 멕시칸 라이스, 블랙빈을 또띠아로 감싼 든든한 한 끼",
-        hot: "아가맛"
+        hot: "아가맛",
+        recommend:"best",
     },
     {
         id: 7,
@@ -74,7 +77,8 @@ export const menus = [
         emoji: "🌯",
         color: "#E6B0AA",
         desc: "육즙 가득한 소고기와 사워크림, 체다치즈가 어우러진 부리또",
-        hot: "1단계"
+        hot: "1단계",
+        recommend:"추천"
     },
     {
         id: 8,
@@ -94,7 +98,8 @@ export const menus = [
         emoji: "🧀",
         color: "#FDEBD0",
         desc: "체다, 모짜렐라, 몬테레이 잭 세 가지 치즈를 듬뿍 넣고 구운 퀘사디아",
-        hot: "아가맛"
+        hot: "아가맛",
+        recommend:"추천"
     },
     {
         id: 10,
@@ -126,7 +131,8 @@ export const menus = [
         emoji: "🧀",
         color: "#F7DC6F",
         desc: "나초 칩 위에 따뜻한 치즈 소스, 살사, 사워크림을 듬뿍 올린 메뉴",
-        hot: "1단계"
+        hot: "1단계",
+        recommend:"best",
     },
     {
         id: 13,
@@ -136,7 +142,8 @@ export const menus = [
         emoji: "🌽",
         color: "#FFF2B2",
         desc: "구운 옥수수에 마요네즈, 꼬띠하 치즈, 칠리 파우더를 뿌린 길거리 간식",
-        hot: "1단계"
+        hot: "1단계",
+        recommend:"추천"
     },
     {
         id: 14,
@@ -178,7 +185,8 @@ export const menus = [
         emoji: "🌺",
         color: "#F2D7D5",
         desc: "말린 히비스커스 꽃잎을 우려내 새콤달콤하고 청량한 아이스티",
-        hot: "아가맛"
+        hot: "아가맛",
+        recommend:"best",
     },
     {
         id: 18,
@@ -218,6 +226,7 @@ export const menus = [
         emoji: "🍋",
         color: "#D4EFDF",
         desc: "상큼한 생라임 에이드에 알싸한 할라피뇨를 더해 깔끔하게 매콤한 음료",
-        hot: "2단계"
+        hot: "2단계",
+        recommend:"추천"
     }
 ];

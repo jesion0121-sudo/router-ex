@@ -1,18 +1,18 @@
 import React, { useState } from 'react'
 import { menus, categories } from '../data/menus'
-import { Link,useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 
 const MenuPage = () => {
-  const [searchParams,setSearchParams]=useSearchParams()
-  const category = searchParams.get("category") ||"전체"
+  const [searchParams, setSearchParams] = useSearchParams()
+  const category = searchParams.get("category") || "전체"
 
 
 
-  const selectCategory=(c)=>{
-    if(c==='전체'){
+  const selectCategory = (c) => {
+    if (c === '전체') {
       setSearchParams({})
-    }else{
-      setSearchParams({category:c})
+    } else {
+      setSearchParams({ category: c })
     }
   }
 
@@ -38,6 +38,7 @@ const MenuPage = () => {
         {showMenus.map((m) => (
           <li key={m.id} className='menu-card'>
             <Link to={`/menu/${m.id}`}>
+              {m.recommend && <div className="recommend">{m.recommend}</div>}
               <p className="image" style={{ backgroundColor: m.color }}>
                 {m.emoji}
               </p>
