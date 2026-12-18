@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
 import { menus, categories } from '../data/menus'
 import { Link, useSearchParams } from 'react-router'
+import type { Tab } from '../../type'
 
 const MenuPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -8,7 +8,7 @@ const MenuPage = () => {
 
 
 
-  const selectCategory = (c) => {
+  const selectCategory = (c:Tab) => {
     if (c === '전체') {
       setSearchParams({})
     } else {

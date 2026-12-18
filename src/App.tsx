@@ -6,13 +6,21 @@ import DonePage from './pages/DonePage'
 import NotFound from './pages/NotFound'
 import DetailPage from './pages/DetailPage'
 import CartPage from './pages/CartPage'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Layout from './components/Layout'
+import type { CartItem, Menu } from '../type'
 
 function App() {
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState<CartItem[]>(()=>{
+    const saved = localStorage.getItem('cart')
+    return saved? JSON.parse(saved) :[]
+  })
 
-  const addToCart = (menu, count) => {
+  useEffect(()=>{
+    localStorage.setItem('cart',JSON.stringify(cart))
+  },[cart])
+
+  const addToCart = (menu:Menu, count:number) => {
     const found = cart.find((item) => item.id == menu.id)
     if (found) {
       setCart(
@@ -25,6 +33,20 @@ function App() {
   }
 
   const cartCount = cart.reduce((sum, item) => sum + item.count, 0)
+  
+  const changCount = (id:number, delta: 1 | -1)=>{
+    setCart(
+      cart.map((item)=> item.id == id? {...item, count: item.count+delta} : item)
+      .filter((item)=>item.count>0)
+    )
+  }
+
+  const removeFromCart = (id:number) =>{
+    setCart(cart.filter((item)=>item.id !=id))
+  }
+
+
+
 
   const clearCart = () => {
     setCart([])
@@ -38,7 +60,10 @@ function App() {
         <Route element={<Layout cartCount={cartCount} />}>
         <Route path='/' element={<MenuPage />} />
         <Route path='/menu/:id' element={<DetailPage onAdd={addToCart} />} />
-        <Route path='/cart' element={<CartPage cart={cart} onClear={clearCart} />} />
+        <Route path='/cart' element={<CartPage cart={cart} 
+        onChangeCount={changCount}
+        onRemove={removeFromCart}
+        onClear={clearCart} />} />
         <Route path='/done' element={<DonePage />} />
         <Route path='*' element={<NotFound />} />
         <Route path='/home' element={<Navigate to="/" replace />} />

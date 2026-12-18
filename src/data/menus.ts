@@ -1,8 +1,10 @@
+import type { Menu,Tab } from "../../type";
+
 // 카테고리 탭에 보여 줄 이름 ("전체"는 모든 메뉴)
-export const categories = ["전체", "타코", "부리또 & 퀘사디아", "사이드 & 나초", "음료"];
+export const categories:Tab[] = ["전체", "타코", "부리또 & 퀘사디아", "사이드 & 나초", "음료"];
 
 // category는 위 categories 중 하나예요
-export const menus = [
+export const menus:Menu[] = [
     // 1. 타코 (Tacos)
     {
         id: 1,
