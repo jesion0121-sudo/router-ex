@@ -23,7 +23,7 @@ const DetailPage = ({ onAdd }: DetailPageProps) => {
 
   const handleAdd = () => {
     onAdd(menu, count)
-    navigate('/')
+    navigate('/cart')
   }
 
   const onChangeHot = (h:string) => {
