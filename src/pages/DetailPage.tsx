@@ -1,8 +1,13 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
 import { menus } from '../data/menus'
+import type { Menu } from '../../type'
 
-const DetailPage = ({ onAdd }) => {
+type DetailPageProps = {
+  onAdd: (menu: Menu, count: number) => void
+}
+
+const DetailPage = ({ onAdd }: DetailPageProps) => {
   const { id } = useParams()
   const [count, setCount] = useState(1)
   const navigate = useNavigate()
@@ -21,7 +26,7 @@ const DetailPage = ({ onAdd }) => {
     navigate('/')
   }
 
-  const onChangeHot = (h) => {
+  const onChangeHot = (h:string) => {
     if (h === "아가맛") {
       return "👶"
     }
@@ -39,7 +44,7 @@ const DetailPage = ({ onAdd }) => {
   return (
     <>
       <p className="back">
-        <Link to={-1}>메뉴로 돌아가기</Link>
+        <button className="link-btn" onClick={() => navigate(-1)}>{"< "}메뉴로 돌아가기</button>
       </p>
       <section className='detail'>
         <p className="image" style={{ backgroundColor: menu.color }}>
