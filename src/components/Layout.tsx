@@ -1,12 +1,11 @@
-import React from 'react'
 import { Outlet } from 'react-router'
 import Header from './Header'
 
 
-const Layout = ({cartCount}) => {
+const Layout = () => {
     return (
         <div>
-            <Header cartCount={cartCount} />
+            <Header />
             <main className="content">
                 <Outlet />
             </main>
